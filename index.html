@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Media edukasi dan eksplorasi data gambut Sabangau untuk masyarakat desa.">
+  <title>Ruang Gambut | Edukasi Sabangau</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#beranda" aria-label="Ruang Gambut beranda">
+      <span class="brand-mark">RG</span><span>ruang<span class="brand-light">gambut</span><small>EDUKASI SABANGAU</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi">☰</button>
+    <nav id="mainNav">
+      <a href="#beranda" class="active">Beranda</a>
+      <a href="#data">Data Sabangau</a>
+      <a href="#analisis">Analisis</a>
+      <a href="#belajar">Belajar</a>
+      <a href="#kuis">Kuis</a>
+      <a href="#metodologi">Metodologi</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-content">
+        <span class="eyebrow"><span class="dot"></span> MENGENAL LAHAN GAMBUT</span>
+        <h1>Jaga gambut hari ini,<br><em>lindungi masa depan.</em></h1>
+        <p>Kenali kondisi lahan gambut Sabangau melalui data, pelajari cara menjaganya, lalu uji pemahamanmu lewat kuis interaktif.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#belajar">Mulai belajar <span>↗</span></a>
+          <a class="btn btn-ghost" href="#analisis">Lihat data Sabangau</a>
+        </div>
+        <div class="hero-note"><span>●</span> Data pengamatan harian Sabangau · 192 hari</div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi hutan gambut">
+        <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="tree tree-one">♣</div><div class="tree tree-two">♣</div><div class="tree tree-three">♣</div>
+        <div class="water"></div><div class="art-label"><b>EKOSISTEM GAMBUT</b><span>Rumah bagi kehidupan</span></div>
+      </div>
+    </section>
+
+    <section class="stats-strip" id="overviewStats">
+      <div><span class="stat-label">Jumlah pengamatan</span><strong id="statDays">Memuat…</strong><small>catatan harian</small></div>
+      <div><span class="stat-label">Variabel lingkungan</span><strong>4</strong><small>suhu, muka air, kelembapan, hujan</small></div>
+      <div><span class="stat-label">Data kosong alami</span><strong id="statMissing">—</strong><small>ditandai dan dianalisis</small></div>
+      <div><span class="stat-label">Proyeksi</span><strong>4 hari</strong><small>regresi linier sederhana</small></div>
+    </section>
+
+    <section class="section" id="belajar">
+      <div class="section-heading"><div><span class="eyebrow">PENGETAHUAN DASAR</span><h2>Kenali gambut lebih dekat</h2></div><p>Informasi singkat untuk membantu kita memahami mengapa lahan gambut perlu dijaga.</p></div>
+      <div class="learning-grid">
+        <article class="learn-card"><div class="learn-icon">🌱</div><span class="card-kicker">01 · APA ITU GAMBUT?</span><h3>Tanah yang menyimpan air dan karbon</h3><p>Gambut terbentuk dari sisa tumbuhan yang menumpuk dan melapuk sangat lambat di lingkungan yang basah. Lapisan ini dapat menyimpan banyak air dan karbon.</p></article>
+        <article class="learn-card"><div class="learn-icon">💧</div><span class="card-kicker">02 · MENGAPA AIR PENTING?</span><h3>Jaga muka air tanah</h3><p>Ketika muka air tanah turun terlalu dalam, lapisan gambut menjadi lebih kering. Gambut yang kering lebih mudah terbakar dan api dapat merambat di bawah permukaan.</p></article>
+        <article class="learn-card"><div class="learn-icon">🔥</div><span class="card-kicker">03 · CEGAH KEBAKARAN</span><h3>Api di gambut sulit ditangani</h3><p>Kebakaran gambut dapat menghasilkan asap dan merusak ekosistem. Tidak membuka lahan dengan membakar dan segera melaporkan titik api adalah langkah penting.</p></article>
+      </div>
+    </section>
+
+    <section class="section data-section" id="data">
+      <div class="section-heading"><div><span class="eyebrow">DATA LAPANGAN</span><h2>Membaca kondisi Sabangau</h2></div><p>Grafik dan tabel berikut menggunakan dataset yang disediakan untuk tugas UAS.</p></div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>Tren pengamatan harian</h3><p>Bagian yang terputus menunjukkan nilai yang tidak tersedia pada data asli.</p></div><select id="variableSelect" aria-label="Pilih variabel"><option value="Water Table">Water Table</option><option value="Temperature">Temperature</option><option value="Soil Moisture">Soil Moisture</option><option value="Rainfall">Rainfall</option></select></div>
+        <div class="chart-wrap"><canvas id="mainChart"></canvas></div>
+        <div class="legend-row"><span><i class="legend-dot original"></i> Data asli</span><span><i class="legend-dot missing"></i> Data hilang</span><span><i class="legend-line imputed"></i> Hasil imputasi linear</span></div>
+      </div>
+      <div class="panel table-panel">
+        <div class="panel-head"><div><h3>Tabel data Sabangau</h3><p>Nilai kosong ditampilkan sebagai “Data hilang”, bukan angka nol.</p></div><span class="pill" id="tableCount">192 baris</span></div>
+        <div class="table-scroll"><table><thead><tr><th>Hari</th><th>Suhu</th><th>Water Table</th><th>Soil Moisture</th><th>Rainfall</th></tr></thead><tbody id="dataTable"><tr><td colspan="5">Memuat data…</td></tr></tbody></table></div>
+        <div class="table-footer"><span id="pageInfo">Halaman 1</span><div><button class="btn btn-small btn-outline" id="prevPage">Sebelumnya</button><button class="btn btn-small btn-outline" id="nextPage">Berikutnya</button></div></div>
+      </div>
+    </section>
+
+    <section class="section analysis-section" id="analisis">
+      <div class="section-heading"><div><span class="eyebrow">HASIL PENGOLAHAN</span><h2>Dari data menjadi informasi</h2></div><p>Nilai hasil pengolahan dihitung langsung di perangkat saat halaman dibuka.</p></div>
+      <div class="analysis-grid">
+        <article class="panel analysis-card"><span class="card-kicker">W2 · IMPUTASI</span><h3>Mengisi data yang hilang</h3><p>Bandingkan dua pendekatan pengisian nilai yang kosong.</p><div class="method-result"><span>Interpolasi linear</span><strong id="linearCount">—</strong></div><div class="method-result"><span>Rata-rata bergerak</span><strong id="movingCount">—</strong></div><small>Jumlah nilai kosong yang berhasil diisi pada seluruh variabel.</small></article>
+        <article class="panel analysis-card"><span class="card-kicker">W3 · EVALUASI</span><h3>Uji ketepatan metode</h3><p>Sekitar 10% nilai yang diketahui disembunyikan secara acak, lalu diprediksi ulang.</p><div id="metricsTable" class="metrics-table">Menghitung metrik…</div><small>RMSE lebih kecil menunjukkan kesalahan prediksi yang lebih rendah. Hasil bergantung pada sampel uji.</small></article>
+      </div>
+      <div class="panel forecast-panel">
+        <div class="panel-head"><div><span class="card-kicker">W4 · PROYEKSI</span><h3>Perkiraan Water Table empat hari ke depan</h3><p>Regresi linier dihitung dari 14 pengamatan terakhir setelah imputasi.</p></div><span class="pill pill-green">Horizon 4 hari</span></div>
+        <div class="forecast-content"><div class="forecast-chart"><canvas id="forecastChart"></canvas></div><div class="forecast-list" id="forecastList"></div></div>
+        <p class="method-note">Regresi linier dipilih karena sederhana, mudah dijelaskan, dan sesuai untuk demonstrasi tren jangka pendek. Proyeksi ini bukan prediksi cuaca atau kepastian kondisi lapangan.</p>
+      </div>
+      <div class="panel risk-panel">
+        <div class="panel-head"><div><span class="card-kicker">W5 · KLASIFIKASI</span><h3>Memahami tingkat risiko</h3><p>Kategori berikut adalah aturan edukasi yang transparan, bukan status resmi pemerintah.</p></div></div>
+        <div class="risk-summary" id="currentRisk">Menghitung kondisi…</div>
+        <div class="risk-grid">
+          <div class="risk-item risk-low"><b>01 · RENDAH</b><strong>Water Table ≥ -0,4 m</strong><p>Jaga kanal dan tutupan vegetasi, serta lanjutkan pemantauan rutin.</p></div>
+          <div class="risk-item risk-medium"><b>02 · SEDANG</b><strong>-0,6 m hingga &lt; -0,4 m</strong><p>Periksa kondisi sekat kanal dan tingkatkan pemantauan lapangan.</p></div>
+          <div class="risk-item risk-high"><b>03 · TINGGI</b><strong>-0,8 m hingga &lt; -0,6 m</strong><p>Koordinasikan patroli dan hindari aktivitas yang dapat memicu api.</p></div>
+          <div class="risk-item risk-extreme"><b>04 · EKSTREM</b><strong>Water Table &lt; -0,8 m</strong><p>Segera koordinasikan pemeriksaan lapangan dengan petugas berwenang.</p></div>
+        </div>
+        <p class="method-note">Aturan dasar memakai ambang kritis -0,4 m yang dirujuk dalam PP No. 57 Tahun 2016. Kategori di bawah ambang merupakan pembagian operasional untuk kebutuhan pembelajaran. Kondisi kelembapan tanah dan hujan 7 hari terakhir dapat menaikkan kategori satu tingkat bila keduanya menunjukkan kondisi kering (kelembapan &lt; 35 dan hujan 7 hari &lt; 1, berdasarkan satuan dataset).</p>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="kuis">
+      <div class="quiz-intro"><span class="eyebrow">UJI PEMAHAMANMU</span><h2>Seberapa kenal kamu<br><em>dengan gambut?</em></h2><p>Soal dibuat dari data Sabangau dan materi edukasi di halaman ini. Jawab satu per satu dan lihat penjelasannya.</p><div class="quiz-decoration">?</div></div>
+      <div class="quiz-box panel" id="quizBox"><div class="quiz-top"><span id="quizProgress">PERTANYAAN 1 / 5</span><span id="quizScore">Skor: 0</span></div><div class="progress"><span id="progressBar"></span></div><h3 id="questionText">Menyiapkan kuis…</h3><div id="answerOptions" class="answer-options"></div><div id="feedback" class="feedback" aria-live="polite"></div><button class="btn btn-primary" id="nextQuestion" disabled>Jawaban berikutnya →</button></div>
+    </section>
+
+    <section class="section method-section" id="metodologi">
+      <div class="section-heading"><div><span class="eyebrow">TRANSPARANSI</span><h2>Metodologi & keterbatasan</h2></div><p>Memahami cara kerja aplikasi sama pentingnya dengan membaca hasilnya.</p></div>
+      <div class="panel methodology-copy">
+        <h3>Sumber data dan pengolahan</h3>
+        <p>Aplikasi Ruang Gambut menggunakan dataset <i>sabangau_sample.csv</i> yang disediakan untuk tugas UAS Sistem Informasi Kehutanan. Dataset berisi 192 pengamatan harian dengan variabel hari, suhu (Temperature), muka air tanah (Water Table), kelembapan tanah (Soil Moisture), dan curah hujan (Rainfall). Nilai desimal menggunakan tanda koma dan nilai kosong dipertahankan sebagai data hilang, bukan diubah menjadi nol. Seluruh pengolahan dilakukan di peramban tanpa server, basis data, atau akun pengguna.</p>
+        <p>Nilai kosong diisi menggunakan dua metode. Interpolasi linear memperkirakan nilai di antara dua pengamatan yang tersedia dengan garis lurus; untuk nilai di ujung deret digunakan nilai terdekat yang tersedia. Metode pembanding berupa rata-rata bergerak menggunakan nilai valid di sekitar posisi yang kosong dalam jendela lokal, dengan nilai terdekat sebagai cadangan bila tetangga tidak tersedia. Evaluasi dilakukan dengan menyembunyikan sekitar 10% nilai yang awalnya tersedia menggunakan pemilihan acak ber-seed tetap agar hasil dapat diulang. Akurasi dihitung memakai RMSE dan MAPE. MAPE dapat tidak terdefinisi atau sangat besar ketika nilai aktual mendekati nol, sehingga RMSE lebih layak diperhatikan terutama untuk curah hujan.</p>
+        <p>Proyeksi Water Table dibuat dengan regresi linier sederhana berdasarkan 14 nilai terakhir yang telah dilengkapi, untuk empat langkah setelah hari terakhir. Proyeksi ini hanya memperpanjang pola historis dan tidak memasukkan prakiraan hujan, kondisi kanal, atau faktor lokal lain. Klasifikasi risiko menggunakan ambang muka air tanah kritis -0,4 m yang dirujuk dalam PP No. 57 Tahun 2016. Pembagian kategori lebih lanjut dan aturan peningkatan kategori saat kelembapan rendah serta hujan tujuh hari rendah merupakan aturan edukasi buatan untuk tugas ini, bukan rumus indeks resmi.</p>
+        <p>Dataset contoh terbatas pada 192 hari dan belum tentu mewakili seluruh wilayah Sabangau atau kondisi terkini. Data sensor dapat mengandung kesalahan, perubahan musiman, dan ketidakpastian pengukuran. Interpolasi dan regresi tidak menggantikan verifikasi lapangan. Aplikasi ini dibuat untuk pembelajaran dan penyuluhan masyarakat, <b>bukan alat peringatan dini resmi, bukan pengganti informasi BMKG/BPBD/petugas berwenang, dan tidak boleh menjadi satu-satunya dasar keputusan keselamatan.</b> Jika menemukan indikasi kebakaran, ikuti prosedur pelaporan dan arahan petugas setempat.</p>
+        <h3>Daftar pustaka dan rujukan</h3>
+        <ol>
+          <li>Dataset <i>sabangau_sample.csv</i>. Data pengamatan harian Sabangau yang disediakan untuk UAS Sistem Informasi Kehutanan.</li>
+          <li>Peraturan Pemerintah Republik Indonesia Nomor 57 Tahun 2016 tentang Perubahan atas PP Nomor 71 Tahun 2014 tentang Perlindungan dan Pengelolaan Ekosistem Gambut.</li>
+          <li>Mahdiyasa et al. (2025). <i>Ecological Informatics</i>. DOI: <a href="https://doi.org/10.1016/j.ecoinf.2025.103532" target="_blank" rel="noopener">10.1016/j.ecoinf.2025.103532</a>.</li>
+          <li>Taufik et al. (2022). Artikel terkait kebakaran gambut dan kondisi hidrologi, <i>Agricultural and Forest Meteorology</i>. Detail bibliografi perlu dilengkapi dari bahan kuliah.</li>
+          <li>Syam’ani (2025). <i>Pemrosesan Citra Penginderaan Jauh Berbasis Python dan Google Earth Engine, Vol. 1: Fundamentals</i>. ULM Press.</li>
+          <li>Repositori peatfr: <a href="https://github.com/mellygsln/peatfr" target="_blank" rel="noopener">github.com/mellygsln/peatfr</a>, sebagai rujukan konsep/metode, bukan sumber kode yang disalin.</li>
+        </ol>
+        <div class="source-warning">Catatan: lengkapi detail judul, volume, halaman, dan DOI referensi Taufik et al. (2022) dari daftar pustaka resmi dosen sebelum pengumpulan.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#beranda"><span class="brand-mark">RG</span><span>ruang<span class="brand-light">gambut</span><small>EDUKASI SABANGAU</small></span></a><p>Belajar dari data. Bergerak untuk menjaga gambut.</p><small>Proyek UAS Sistem Informasi Kehutanan · Konsep #8</small></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
